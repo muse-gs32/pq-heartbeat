@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQ Heartbeat — QoreChain testnet</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  h1 { font-size: 1.4rem; }
+  .ok { color: #0a7d2c; font-weight: bold; }
+  .bad { color: #b00020; font-weight: bold; }
+  code { background: #f2f2f2; padding: 0.1em 0.3em; border-radius: 3px; word-break: break-all; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border: 1px solid #ddd; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+  th { width: 11rem; }
+  .muted { color: #666; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<h1>💓 PQ Heartbeat</h1>
+<p>A small app that sends a hybrid post-quantum transaction on the
+QoreChain testnet (<code>qorechain-diana</code>, EVM chain id 9800) and reads
+it back from the chain.</p>
+<p id="status">Loading proof…</p>
+<table id="proof" hidden>
+  <tr><th>Account (EVM)</th><td id="account"></td></tr>
+  <tr><th>Counter contract</th><td id="contract"></td></tr>
+  <tr><th>Heartbeat tx</th><td id="hbtx"></td></tr>
+  <tr><th>Block</th><td id="block"></td></tr>
+  <tr><th>Count before → after</th><td id="count"></td></tr>
+  <tr><th>Window-open tx</th><td id="wintx"></td></tr>
+  <tr><th>Hybrid verified</th><td id="hybrid"></td></tr>
+  <tr><th>ML-DSA-87 signature</th><td id="sig"></td></tr>
+  <tr><th>Generated</th><td id="generated"></td></tr>
+</table>
+<p class="muted">Verify it yourself: open
+<a href="https://explore.qore.network">explore.qore.network</a>, switch to
+Testnet, and search any hash above. The window-open transaction is also
+checkable at <code>https://api-testnet.qore.host/cosmos/tx/v1beta1/txs/&lt;hash&gt;</code>
+— look for <code>code: 0</code>, the <code>PQCHybridSignature</code> extension
+and the <code>pqc_hybrid_verify</code> event with <code>status: verified</code>.</p>
+<script>
+fetch('/proof.json').then(r => {
+  if (!r.ok) throw new Error('no proof.json yet — run pnpm heartbeat first');
+  return r.json();
+}).then(p => {
+  document.getElementById('status').innerHTML =
+    '<span class="ok">✓ heartbeat verified on chain</span>';
+  document.getElementById('proof').hidden = false;
+  document.getElementById('account').textContent = p.account.evm;
+  document.getElementById('contract').textContent = p.contract;
+  document.getElementById('hbtx').textContent = p.heartbeat.txHash;
+  document.getElementById('block').textContent = p.heartbeat.blockNumber;
+  document.getElementById('count').textContent =
+    p.heartbeat.countBefore + ' → ' + p.heartbeat.countAfter;
+  const w = p.windowOpenTx;
+  document.getElementById('wintx').textContent = w ? w.hash : '—';
+  document.getElementById('hybrid').innerHTML = w
+    ? (w.hybridVerified && w.code === 0
+        ? '<span class="ok">✓ verified (code 0, pqc_hybrid_verify)</span>'
+        : '<span class="bad">✗ not verified</span>')
+    : '—';
+  document.getElementById('sig').textContent = w
+    ? w.mldsa87SignatureBytes + ' bytes (ML-DSA-87, FIPS 204)'
+    : '—';
+  document.getElementById('generated').textContent = p.generatedAt;
+}).catch(e => {
+  document.getElementById('status').innerHTML =
+    '<span class="bad">' + e.message + '</span>';
+});
+</script>
+</body>
+</html>
