@@ -57,8 +57,8 @@ pnpm serve                     # http://localhost:8787
 - Throwaway testnet account (EVM): `0x8Cbd7f40C7e51b0e7dF876D4EFF0E433D74C9184`
 - Throwaway testnet account (QoreChain): `qor13j7h7sx8u5dsul0cwm2wlu8yx0t5eyvyrefkka`
 - Counter contract: `0x63b86a917E6AD5Ff6B0B656F97FFcD12C7a87BbC`
-- Heartbeat tx: `0xa841fdb16f9def46ad2b5fe5a79abfcba27a79831f4dd6a2c7660d0436e9dccc` (block 11074095, status success, counter 1 → 2; first heartbeat `0x3bfc520af89acdabf5d8235d0dabe2681d463857edcad807e9bf91a2e2767ef1`, block 11074062, counter 0 → 1)
-- Window-open tx (hybrid-signed): `988EA0B44B1210ACEFD4CE4032B06444515629AF8DA65EFB917C6BDC4A66F549` — REST event `pqc_hybrid_verify` status `verified`, ML-DSA-87 signature 4627 bytes, `PQCHybridSignature` extension present
+- Heartbeat tx: `0x65d18344d65c7c19efce9a58ca5cee9530e57f026fac4192c98466065ac1857f` (block 11074731, status success, counter 3 → 4; earlier heartbeats `0x3bfc520af89acdabf5d8235d0dabe2681d463857edcad807e9bf91a2e2767ef1`, block 11074062, counter 0 → 1, and `0xa841fdb16f9def46ad2b5fe5a79abfcba27a79831f4dd6a2c7660d0436e9dccc`, block 11074095, counter 1 → 2)
+- Window-open tx (hybrid-signed): `32D520011EA824B180506B7C3BCDAA5B907EBD1850A7D003A4F1A3D53045BD79` (opened 2026-12-01 15:20 CST; earlier window `988EA0B44B1210ACEFD4CE4032B06444515629AF8DA65EFB917C6BDC4A66F549`) — REST event `pqc_hybrid_verify` status `verified`, ML-DSA-87 signature 4627 bytes, `PQCHybridSignature` extension present
 - Explorer: https://explore.qore.network (switch to Testnet, search any hash above)
 - Full evidence: `proof.json` in this repo.
 

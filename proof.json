@@ -7,15 +7,15 @@
   },
   "contract": "0x63b86a917E6AD5Ff6B0B656F97FFcD12C7a87BbC",
   "heartbeat": {
-    "txHash": "0xa841fdb16f9def46ad2b5fe5a79abfcba27a79831f4dd6a2c7660d0436e9dccc",
-    "blockNumber": "11074095",
+    "txHash": "0x65d18344d65c7c19efce9a58ca5cee9530e57f026fac4192c98466065ac1857f",
+    "blockNumber": "11074731",
     "status": "success",
-    "countBefore": "1",
-    "countAfter": "2",
+    "countBefore": "3",
+    "countAfter": "4",
     "explorer": "https://explore.qore.network (switch to Testnet, search the hash)"
   },
   "windowOpenTx": {
-    "hash": "988EA0B44B1210ACEFD4CE4032B06444515629AF8DA65EFB917C6BDC4A66F549",
+    "hash": "32D520011EA824B180506B7C3BCDAA5B907EBD1850A7D003A4F1A3D53045BD79",
     "code": 0,
     "hybridVerified": true,
     "hasPqcHybridSignatureExtension": true,
@@ -24,7 +24,7 @@
     ],
     "mldsa87SignatureBytes": 4627,
     "explorer": "https://explore.qore.network (switch to Testnet, search the hash)",
-    "rest": "https://api-testnet.qore.host/cosmos/tx/v1beta1/txs/988EA0B44B1210ACEFD4CE4032B06444515629AF8DA65EFB917C6BDC4A66F549"
+    "rest": "https://api-testnet.qore.host/cosmos/tx/v1beta1/txs/32D520011EA824B180506B7C3BCDAA5B907EBD1850A7D003A4F1A3D53045BD79"
   },
-  "generatedAt": "2026-12-01T07:05:36.509Z"
+  "generatedAt": "2026-12-01T07:21:05.373Z"
 }
